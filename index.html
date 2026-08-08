@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KitchenMate Pakistan — Fresh Food & Delivery</title>
+<meta name="description" content="KitchenMate Pakistan — fresh burgers, pizza, steaks, biryani and desserts delivered fast across Lahore. Sign up and save 10% on every order.">
+<meta property="og:title" content="KitchenMate Pakistan — Fresh Food & Delivery">
+<meta property="og:description" content="Fresh burgers, pizza, steaks, biryani and desserts delivered fast across Lahore. Sign up and save 10% on every order.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&h=630&fit=crop">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "KitchenMate Pakistan",
+  "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&h=630&fit=crop",
+  "@id": "https://kitchenmate.pk",
+  "url": "https://kitchenmate.pk",
+  "telephone": "+92-300-5035178",
+  "servesCuisine": ["Pakistani", "Fast Food", "American"],
+  "priceRange": "Rs. 150 - Rs. 3000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Gulberg III",
+    "addressLocality": "Lahore",
+    "addressCountry": "PK"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "07:00",
+      "closes": "23:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday","Sunday"],
+      "opens": "10:00",
+      "closes": "23:00"
+    }
+  ],
+  "menu": "https://kitchenmate.pk/menu.html",
+  "acceptsReservations": "False",
+  "sameAs": [
+    "https://wa.me/923005035178"
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="Design.css">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    scroll-behavior:smooth;
+}
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+.add-toast{
+    position:fixed;
+    top:100px;
+    left:50%;
+    transform:translateX(-50%) translateY(-20px);
+    background:linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color:#fff;
+    padding:12px 24px;
+    border-radius:30px;
+    font-weight:bold;
+    font-size:15px;
+    box-shadow:0 8px 25px rgba(34,197,94,.4);
+    z-index:1500;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s, transform .3s;
+}
+.add-toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+.fly-item{
+    position:fixed;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+    z-index:1600;
+    pointer-events:none;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+.order-btn.ordered{
+    background:#16a34a !important;
+    transform:scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<header class="navbar" id="mainNavbar">
+
+    <div class="logo">
+        <a href="#home" style="color:inherit;text-decoration:none;">KitchenMate</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <nav>
+            <a href="#home" class="ripple">Home</a>
+            <a href="menu.html" class="ripple">Menu</a>
+            <a href="#popular" class="ripple">Fresh Produce</a>
+            <a href="#featured" class="ripple">Popular Dishes</a>
+            <a href="#gallery" class="ripple">Gallery</a>
+            <a href="#team" class="ripple">About</a>
+            <a href="#contact" class="ripple">Contact</a>
+        </nav>
+
+        <div class="nav-auth" id="navAuth">
+            <a href="#" class="signin-btn ripple" id="openAuthBtn">Sign In</a>
+            <div class="user-menu hidden" id="userMenu">
+                <button class="user-menu-btn" id="userMenuBtn" type="button">
+                    <span class="user-avatar" id="userAvatar">K</span>
+                    <span class="user-name" id="userNameShort">Guest</span>
+                    <span class="member-badge-nav" id="memberBadge">10% OFF</span>
+                    <span class="user-chevron">▾</span>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-dropdown-header">
+                        <strong id="dropdownName">KitchenMate Member</strong>
+                        <small>Gold Member · Free delivery perks</small>
+                    </div>
+                    <a href="#" class="user-dropdown-item" data-open-account="profile">👤 My Profile</a>
+                    <a href="#" class="user-dropdown-item" data-open-account="orders">📋 Order History</a>
+                    <a href="menu.html" class="user-dropdown-item">🍽 Browse Menu</a>
+                    <button class="user-dropdown-item sign-out" id="signOutBtn" type="button">🚪 Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</header>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<div class="offers-banner reveal">
+    <p>🎉 <strong>FREE DELIVERY</strong> on orders over Rs. 1,500 &nbsp;|&nbsp; Members get <strong>10% OFF</strong> every order &nbsp;|&nbsp; Use code <strong>KM2026</strong> for Rs. 200 off your first order!</p>
+</div>
+
+
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h1 class="typing-text" id="heroTitle">Your Kitchen, Our Care</h1>
+
+        <p>
+            Taste the best burgers, pizza, steaks, desserts,
+            and refreshing drinks made with fresh ingredients.
+        </p>
+
+        <div class="hero-badges">
+            <div class="hero-badge">
+                <div class="hero-badge-icon">🛒</div>
+                <div>
+                    <strong>Wide Range</strong>
+                    <span>All Favorites</span>
+                </div>
+            </div>
+            <div class="hero-badge-divider"></div>
+            <div class="hero-badge">
+                <div class="hero-badge-icon">⏱️</div>
+                <div>
+                    <strong>Fast Delivery</strong>
+                    <span>On Time, Every Time</span>
+                </div>
+            </div>
+            <div class="hero-badge-divider"></div>
+            <div class="hero-badge">
+                <div class="hero-badge-icon">🛡️</div>
+                <div>
+                    <strong>Trusted Quality</strong>
+                    <span>Fresh & Hygienic</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-pill">🍽️ Delicious Food Delivered to Your Doorstep</div>
+        <br>
+
+        <a href="menu.html" class="btn ripple animate-pulse">🍽 View Menu</a>
+        <a href="#contact" class="btn2 ripple">📞 Order Now</a>
+
+    </div>
+
+</section>
+
+
+
+<section class="popular" id="popular">
+
+    <h2 class="reveal">🥬 Fresh Vegetables & Produce</h2>
+    <span class="section-divider reveal"></span>
+
+    <div class="food-container stagger">
+
+        <div class="food-card" data-name="Fresh Lettuce" data-price="149">
+            <img src="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400&h=300&fit=crop" alt="Fresh Lettuce">
+            <h3>Lettuce</h3>
+            <p>Crisp, fresh green lettuce perfect for salads & sandwiches.</p>
+            <span>Rs. 149</span>
+            <button class="order-btn ripple">Order</button>
+        </div>
+
+        <div class="food-card" data-name="Fresh Garlic" data-price="299">
+            <img src="https://images.unsplash.com/photo-1618375569909-3c8616cf7733?w=400&h=300&fit=crop" alt="Fresh Garlic">
+            <h3>Fresh Garlic</h3>
+            <p>Premium quality fresh garlic — aromatic & flavorful.</p>
+            <span>Rs. 299</span>
+            <button class="order-btn ripple">Order</button>
+        </div>
+
+        <div class="food-card" data-name="Pakistan Fresh Onion" data-price="199">
+            <img src="https://images.unsplash.com/photo-1518977956812-9a29b4ad8398?w=400&h=300&fit=crop" alt="Fresh Onion">
+            <h3>Pakistan Fresh Onion</h3>
+            <p>Locally grown fresh onions — sweet & crisp.</p>
+            <span>Rs. 199</span>
+            <button class="order-btn ripple">Order</button>
+        </div>
+
+        <div class="food-card" data-name="Fresh Peppers / Chili" data-price="249">
+            <img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400&h=300&fit=crop" alt="Fresh Peppers">
+            <h3>Fresh Peppers / Chili</h3>
+            <p>Vibrant fresh peppers & green chili — full of flavor.</p>
+            <span>Rs. 249</span>
+            <button class="order-btn ripple">Order</button>
+        </div>
+
+        <div class="food-card" data-name="Fresh Carrots" data-price="179">
+            <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a94da0?w=400&h=300&fit=crop" alt="Fresh Carrots">
+            <h3>Fresh Carrots</h3>
+            <p>Sweet, crunchy fresh carrots packed with nutrition.</p>
+            <span>Rs. 179</span>
+            <button class="order-btn ripple">Order</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="how-section" id="how">
+    <h2 class="reveal">How It Works</h2>
+    <span class="section-divider reveal"></span>
+    <p class="reveal">Ordering delicious food from KitchenMate is quick and easy</p>
+
+    <div class="how-steps stagger">
+        <div class="how-step">
+            <div class="how-step-num">1</div>
+            <h3>🍽 Browse & Order</h3>
+            <p>Explore our full menu, add items to your cart, and customize your order.</p>
+        </div>
+        <div class="how-step">
+            <div class="how-step-num">2</div>
+            <h3>👨‍🍳 We Prepare</h3>
+            <p>Our expert chefs cook your food fresh with premium ingredients.</p>
+        </div>
+        <div class="how-step">
+            <div class="how-step-num">3</div>
+            <h3>🚚 Fast Delivery</h3>
+            <p>Hot food delivered to your door within 30 minutes across Lahore.</p>
+        </div>
+        <div class="how-step">
+            <div class="how-step-num">4</div>
+            <h3>😋 Enjoy!</h3>
+            <p>Sit back, relax, and enjoy restaurant-quality food at home.</p>
+        </div>
+    </div>
+</section>
+
+
+<section class="featured-section" id="featured">
+    <h2 class="reveal">🔥 Popular Dishes</h2>
+    <span class="section-divider reveal"></span>
+    <p class="reveal">Customer favorites — order now and taste the difference</p>
+
+    <div class="food-container stagger">
+        <div class="food-card" data-name="Chicken Biryani" data-price="999">
+            <img src="https://images.unsplash.com/photo-1563379091339-03246963d96a?w=400&h=300&fit=crop" alt="Chicken Biryani">
+            <h3>Chicken Biryani</h3>
+            <p>Fragrant basmati rice with spiced chicken & raita — our #1 bestseller.</p>
+            <span>Rs. 999</span>
+            <button class="order-btn ripple">Order</button>
+        </div>
+        <div class="food-card" data-name="Classic Cheeseburger" data-price="599">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Cheeseburger">
+            <h3>Classic Cheeseburger</h3>
+            <p>Juicy beef patty with cheddar, lettuce, tomato & special sauce.</p>
+            <span>Rs. 599</span>
+            <button class="order-btn ripple">Order</button>
+        </div>
+        <div class="food-card" data-name="Margherita Pizza (Large)" data-price="899">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Margherita Pizza">
+            <h3>Margherita Pizza</h3>
+            <p>Wood-fired pizza with fresh mozzarella, basil & tomato sauce.</p>
+            <span>Rs. 899</span>
+            <button class="order-btn ripple">Order</button>
+        </div>
+        <div class="food-card" data-name="Chocolate Lava Cake" data-price="599">
+            <img src="https://images.unsplash.com/photo-1624353365286-3f8ed62ea774?w=400&h=300&fit=crop" alt="Lava Cake">
+            <h3>Chocolate Lava Cake</h3>
+            <p>Warm chocolate cake with molten center & vanilla ice cream.</p>
+            <span>Rs. 599</span>
+            <button class="order-btn ripple">Order</button>
+        </div>
+    </div>
+
+    <a href="menu.html" class="btn ripple" style="margin-top:40px;display:inline-block;">📋 View Full Menu</a>
+</section>
+
+
+<section class="stats-section" id="stats">
+    <div class="stats-container reveal-scale">
+        <div class="stat-card">
+            <div class="stat-icon">😊</div>
+            <div class="stat-num" data-count="5000" data-suffix="+">0</div>
+            <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🍽</div>
+            <div class="stat-num" data-count="150" data-suffix="+">0</div>
+            <div class="stat-label">Delicious Dishes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">👨‍🍳</div>
+            <div class="stat-num" data-count="12" data-suffix="+">0</div>
+            <div class="stat-label">Expert Chefs</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-num" data-count="49" data-suffix="K">0</div>
+            <div class="stat-label">5-Star Reviews</div>
+        </div>
+    </div>
+</section>
+
+
+<section class="why" id="about">
+
+    <h2 class="reveal">Why Choose Us?</h2>
+    <span class="section-divider reveal" style="background:linear-gradient(90deg,#00bfff 0%,#008cff 100%);"></span>
+
+    <div class="why-box stagger">
+
+        <div>
+            <h3>🚚 Fast Delivery</h3>
+            <p>Hot food delivered quickly within 30 mins.</p>
+        </div>
+
+        <div>
+            <h3>👨‍🍳 Expert Chefs</h3>
+            <p>Prepared by 12+ experienced chefs.</p>
+        </div>
+
+        <div>
+            <h3>🥗 Fresh Ingredients</h3>
+            <p>Only premium quality local ingredients.</p>
+        </div>
+
+        <div>
+            <h3>💯 Quality Guaranteed</h3>
+            <p>100% halal & hygienic preparation.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="gallery-section" id="gallery">
+    <h2 class="reveal">📸 Our Food Gallery</h2>
+    <span class="section-divider reveal"></span>
+    <p class="reveal">A visual treat — click any image to enlarge</p>
+
+    <div class="gallery-grid stagger">
+        <div class="gallery-item" data-lightbox="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Burger Platter">
+            <div class="gallery-zoom-icon">🔍</div>
+            <div class="gallery-overlay">
+                <strong>Signature Burger</strong>
+                <span>Our bestseller combo</span>
+            </div>
+        </div>
+        <div class="gallery-item" data-lightbox="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Pizza">
+            <div class="gallery-zoom-icon">🔍</div>
+            <div class="gallery-overlay">
+                <strong>Wood-Fired Pizza</strong>
+                <span>Fresh out of the oven</span>
+            </div>
+        </div>
+        <div class="gallery-item" data-lightbox="https://images.unsplash.com/photo-1543900348-f03d06be7653?w=400&h=300&fit=crop">
+            <img src="https://images.unsplash.com/photo-1543900348-f03d06be7653?w=400&h=300&fit=crop" alt="Steak">
+            <div class="gallery-zoom-icon">🔍</div>
+            <div class="gallery-overlay">
+                <strong>Premium Steak</strong>
+                <span>Grilled to perfection</span>
+            </div>
+        </div>
+        <div class="gallery-item" data-lightbox="https://images.unsplash.com/photo-1624353365286-3f8ed62ea774?w=400&h=300&fit=crop">
+            <img src="https://images.unsplash.com/photo-1624353365286-3f8ed62ea774?w=400&h=300&fit=crop" alt="Dessert">
+            <div class="gallery-zoom-icon">🔍</div>
+            <div class="gallery-overlay">
+                <strong>Lava Cake</strong>
+                <span>Sweet ending perfection</span>
+            </div>
+        </div>
+        <div class="gallery-item" data-lightbox="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400&h=300&fit=crop">
+            <img src="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400&h=300&fit=crop" alt="Salad">
+            <div class="gallery-zoom-icon">🔍</div>
+            <div class="gallery-overlay">
+                <strong>Fresh Salad</strong>
+                <span>Healthy & delicious</span>
+            </div>
+        </div>
+        <div class="gallery-item" data-lightbox="https://images.unsplash.com/photo-1563379091339-03246963d96a?w=400&h=300&fit=crop">
+            <img src="https://images.unsplash.com/photo-1563379091339-03246963d96a?w=400&h=300&fit=crop" alt="Biryani">
+            <div class="gallery-zoom-icon">🔍</div>
+            <div class="gallery-overlay">
+                <strong>Chicken Biryani</strong>
+                <span>Pakistani classic</span>
+            </div>
+        </div>
+        <div class="gallery-item" data-lightbox="https://images.unsplash.com/photo-1543900348-f03d06be7653?w=400&h=300&fit=crop">
+            <img src="https://images.unsplash.com/photo-1543900348-f03d06be7653?w=400&h=300&fit=crop" alt="Salmon">
+            <div class="gallery-zoom-icon">🔍</div>
+            <div class="gallery-overlay">
+                <strong>Grilled Salmon</strong>
+                <span>Fresh & healthy</span>
+            </div>
+        </div>
+        <div class="gallery-item" data-lightbox="https://images.unsplash.com/photo-1672094732705-b39d78da5bf8?w=400&h=300&fit=crop">
+            <img src="https://images.unsplash.com/photo-1672094732705-b39d78da5bf8?w=400&h=300&fit=crop" alt="Drinks">
+            <div class="gallery-zoom-icon">🔍</div>
+            <div class="gallery-overlay">
+                <strong>Fresh Drinks</strong>
+                <span>Refreshing selection</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="team-section" id="team">
+    <h2 class="reveal">👨‍🍳 Meet Our Chefs</h2>
+    <span class="section-divider reveal"></span>
+    <p class="reveal">Passionate culinary experts crafting every dish with love</p>
+
+    <div class="team-grid stagger">
+        <div class="team-card">
+            <div class="team-photo-wrap">
+                <div class="team-avatar" style="background:linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);">AK</div>
+                <div class="team-socials">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+            </div>
+            <div class="team-info">
+                <h3 class="team-name">Ahmed Khan</h3>
+                <div class="team-role">Executive Head Chef</div>
+                <p class="team-bio">15+ years of experience in gourmet cuisine. Award-winning chef specializing in Pakistani & continental fusion.</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-photo-wrap">
+                <div class="team-avatar" style="background:linear-gradient(135deg, #f472b6 0%, #ec4899 100%);">SM</div>
+                <div class="team-socials">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+            </div>
+            <div class="team-info">
+                <h3 class="team-name">Sara Malik</h3>
+                <div class="team-role">Pastry & Dessert Chef</div>
+                <p class="team-bio">Our dessert magician! Trained in Paris, creates heavenly cakes, pastries and all things sweet.</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-photo-wrap">
+                <div class="team-avatar" style="background:linear-gradient(135deg, #00bfff 0%, #008cff 100%);">UA</div>
+                <div class="team-socials">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+            </div>
+            <div class="team-info">
+                <h3 class="team-name">Usman Ali</h3>
+                <div class="team-role">Grill & BBQ Specialist</div>
+                <p class="team-bio">Master of the flame! Perfect steaks, juicy BBQ ribs and all your grilled favorites done right.</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-photo-wrap">
+                <div class="team-avatar" style="background:linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">HR</div>
+                <div class="team-socials">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+            </div>
+            <div class="team-info">
+                <h3 class="team-name">Hamza Raza</h3>
+                <div class="team-role">Sous Chef & Pakistani Cuisine</div>
+                <p class="team-bio">Expert in traditional Pakistani cuisine — from biryanis to karahi, authentic taste guaranteed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="testimonials-section" id="testimonials">
+    <h2 class="reveal">💬 What Our Customers Say</h2>
+    <span class="section-divider reveal"></span>
+    <p class="reveal">Real reviews from our beloved food lovers across Pakistan</p>
+
+    <div class="testimonials-grid stagger">
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Absolutely the best biryani I've had in years! The aroma, the taste — everything was perfect. Delivery was super fast too. KitchenMate never disappoints!"</p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">AR</div>
+                <div>
+                    <div class="testimonial-name">Ahmed R.</div>
+                    <div class="testimonial-role">Lahore · Verified Customer</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Their steak is restaurant-quality! Cooked exactly medium-rare like I requested. The garlic butter sauce was amazing. Will definitely order again."</p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">SK</div>
+                <div>
+                    <div class="testimonial-name">Sana K.</div>
+                    <div class="testimonial-role">Karachi · Verified Customer</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The chocolate lava cake was to die for! Sara the pastry chef is a genius. My family was impressed. Also the member discount is a great perk!"</p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">FH</div>
+                <div>
+                    <div class="testimonial-name">Fatima H.</div>
+                    <div class="testimonial-role">Islamabad · Gold Member</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"We ordered for a family gathering of 12 people. Every single dish was fresh, hot and delicious. The chicken karahi was the star. Highly recommend!"</p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">MS</div>
+                <div>
+                    <div class="testimonial-name">Muhammad S.</div>
+                    <div class="testimonial-role">Faisalabad · Verified Customer</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Fresh vegetables delivered to my door! The lettuce and peppers were so crisp and fresh. Way better quality than the local market. 10/10."</p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">ZA</div>
+                <div>
+                    <div class="testimonial-name">Zainab A.</div>
+                    <div class="testimonial-role">Multan · Verified Customer</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Double bacon burger is a beast! Loaded fries are insane. I'm ordering every weekend. The cart animations are super cool too. Great website!"</p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">BH</div>
+                <div>
+                    <div class="testimonial-name">Bilal H.</div>
+                    <div class="testimonial-role">Rawalpindi · Verified Customer</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="cta-section" id="cta">
+    <div class="cta-content">
+        <h2 class="reveal">🍴 Hungry? Order Delicious Food Now!</h2>
+        <p class="reveal">Join thousands of happy customers. Sign up today and get 10% member discount on every order. Fast delivery across Pakistan.</p>
+        <div class="cta-buttons reveal">
+            <a href="menu.html" class="btn ripple animate-pulse">📋 Browse Full Menu</a>
+            <a href="#" class="btn2 ripple" id="ctaSignupBtn">✨ Sign Up & Save 10%</a>
+        </div>
+    </div>
+</section>
+
+
+<section class="contact-section" id="contact">
+    <div class="contact-wrapper">
+        <div class="contact-info reveal-left">
+            <h2>📍 Get In Touch</h2>
+            <span class="section-divider" style="margin:-10px 0 30px 0 !important; background:linear-gradient(90deg,#ff7e5f 0%,#feb47b 100%);"></span>
+            <p>Have a question, feedback or want to place a large order? We'd love to hear from you! Reach out through any channel below or fill the form.</p>
+
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div class="contact-item-text">
+                    <strong>Our Location</strong>
+                    <span>Main Boulevard, Gulberg III<br>Lahore, Punjab, Pakistan</span>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-item-text">
+                    <strong>Call / WhatsApp</strong>
+                    <span>+92 300 5035178<br>Daily: 7:00 AM – 11:00 PM</span>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-item-text">
+                    <strong>Email Us</strong>
+                    <span>m.asifawan93@gmail.com<br>support@kitchenmate.pk</span>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">⏰</div>
+                <div class="contact-item-text">
+                    <strong>Opening Hours</strong>
+                    <span>Mon – Fri: 7:00 AM – 11:00 PM<br>Sat – Sun: 10:00 AM – 11:00 PM</span>
+                </div>
+            </div>
+
+            <div class="contact-map">
+                <iframe src="https://maps.google.com/maps?q=Gulberg+III+Lahore+Pakistan&output=embed" loading="lazy" title="KitchenMate Location"></iframe>
+            </div>
+        </div>
+
+        <form class="contact-form reveal-right" id="contactForm">
+            <h3>✍️ Send Us a Message</h3>
+            <div class="form-row">
+                <div>
+                    <label>Your Name *</label>
+                    <input type="text" name="name" placeholder="Full name" required>
+                </div>
+                <div>
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone" placeholder="+92 3XX XXX XXXX" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label>Subject *</label>
+                <select name="subject" required>
+                    <option value="">Select a topic…</option>
+                    <option>General Inquiry</option>
+                    <option>Place Order / Catering</option>
+                    <option>Feedback / Suggestion</option>
+                    <option>Complaint</option>
+                    <option>Partnership / Collaboration</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Your Message *</label>
+                <textarea name="message" placeholder="Tell us how we can help you…" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn ripple">🚀 Send Message</button>
+        </form>
+    </div>
+</section>
+
+
+<section class="faq-section" id="faq">
+    <h2 class="reveal">❓ Frequently Asked Questions</h2>
+    <span class="section-divider reveal"></span>
+    <p class="reveal">Got questions? We've got answers</p>
+
+    <div class="faq-list reveal">
+        <div class="faq-item">
+            <button class="faq-question" type="button">What areas do you deliver to? <span class="faq-icon">+</span></button>
+            <div class="faq-answer">We deliver across Lahore including Gulberg, DHA, Johar Town, Model Town, and surrounding areas. Delivery typically takes 25–40 minutes depending on your location.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" type="button">What are your delivery charges? <span class="faq-icon">+</span></button>
+            <div class="faq-answer">Standard delivery is Rs. 150. Orders over Rs. 1,500 qualify for FREE delivery. Gold members also enjoy free delivery on all orders.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" type="button">Is the food halal? <span class="faq-icon">+</span></button>
+            <div class="faq-answer">Yes! All our meat and ingredients are 100% halal certified. We maintain strict hygiene standards in our kitchen.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" type="button">Can I schedule an order in advance? <span class="faq-icon">+</span></button>
+            <div class="faq-answer">Absolutely! Call us at +92 300 5035178 or WhatsApp us to schedule catering or large orders for events and parties.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" type="button">How do I get the member discount? <span class="faq-icon">+</span></button>
+            <div class="faq-answer">Simply create a free account and sign in before placing your order. You'll automatically receive 10% off every order plus access to order history and fast reorder.</div>
+        </div>
+    </div>
+</section>
+
+
+<section class="newsletter-section" id="newsletter">
+    <h2 class="reveal">📬 Stay Updated</h2>
+    <p class="reveal">Subscribe for exclusive deals, new menu items & special offers</p>
+    <form class="newsletter-form reveal" id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" required aria-label="Email for newsletter">
+        <button type="submit" class="ripple">Subscribe</button>
+    </form>
+</section>
+
+
+<div class="floating-contact">
+
+    <button class="floating-cart-btn ripple" id="floatingCartBtn" aria-label="Open cart">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <a href="https://wa.me/923005035178" target="_blank" class="whatsapp ripple">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+    </a>
+
+
+</div>
+
+<div class="add-toast" id="addToast">✓ Added to cart!</div>
+
+<div class="cart-drawer-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+        <h2>🛒 Your Order</h2>
+        <button class="cart-drawer-close" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="cart-empty">Your cart is empty. Add some delicious food! 😋</div>
+    </div>
+    <div class="cart-total">
+        <div class="cart-total-row">
+            <span>Subtotal</span>
+            <span id="subtotal">Rs. 0</span>
+        </div>
+        <div class="cart-total-row member-discount hidden" id="memberDiscountRow">
+            <span>Member Discount (10%)</span>
+            <span id="memberDiscount">- Rs. 0</span>
+        </div>
+        <div class="cart-total-row">
+            <span>GST (17%)</span>
+            <span id="tax">Rs. 0</span>
+        </div>
+        <div class="cart-total-row final">
+            <span>Total</span>
+            <span id="total">Rs. 0</span>
+        </div>
+    </div>
+    <button class="place-order-btn animate-pulse" id="placeOrderBtn" disabled>Place Order 🚀</button>
+</aside>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h2>🍽 KitchenMate</h2>
+            <p>Serving delicious food with quality ingredients and excellent customer service since 2019.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <div class="footer-quick-links">
+                <a href="#home">Home</a>
+                <a href="menu.html">Full Menu</a>
+                <a href="#featured">Popular Dishes</a>
+                <a href="#about">Why Choose Us</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+
+        <div class="footer-box">
+            <h3>Opening Hours</h3>
+            <p>Monday - Friday</p>
+            <p>7:00 AM - 11:00 PM</p>
+            <p>Saturday - Sunday</p>
+            <p>10:00 AM - 11:00 PM</p>
+        </div> 
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📍 Lahore, Pakistan</p>
+            <p>📞 +92 300 5035178</p>
+            <p>✉ m.asifawan93@gmail.com</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+
+            <a href="#">Facebook</a><br>
+            <a href="#">Instagram</a><br>
+            <a href="https://wa.me/923005035178">WhatsApp</a><br>
+            <a href="#">TikTok</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-legal-links">
+            <a href="privacy-policy.html">Privacy Policy</a><span>|</span><a href="terms.html">Terms of Service</a>
+        </div>
+        © 2026 KitchenMate Pakistan. All rights reserved. Made with ❤️ in Pakistan.
+    </div>
+
+</footer>
+
+<div class="welcome-toast" id="welcomeToast"></div>
+
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button">&times;</button>
+    <img id="lightboxImg" src="" alt="Gallery preview">
+</div>
+
+<div class="auth-modal" id="authModal">
+    <div class="auth-modal-inner">
+        <div class="auth-modal-box">
+            <button class="auth-close" id="authCloseBtn">&times;</button>
+            <div class="auth-brand-side">
+                <div class="brand-top">
+                    <img src="kitchenmate-logo.jpg" alt="KitchenMate — Your Kitchen, Our Care" class="auth-logo">
+                </div>
+                <div class="brand-bottom">
+                    <strong>🍽 Why join KitchenMate?</strong>
+                    • Save your order history<br>
+                    • Fast reorder your favorites<br>
+                    • Exclusive 10% member discount
+                </div>
+            </div>
+            <div class="auth-body">
+                <form class="auth-form active" id="signinForm">
+                    <h2>Welcome Back</h2>
+                    <p class="sub">Sign in with email or phone — your choice</p>
+                    <input type="hidden" id="signinMethod" value="email">
+                    <div class="signin-method-tabs">
+                        <button type="button" class="signin-method-tab active" data-signin-method="email">✉ Email</button>
+                        <button type="button" class="signin-method-tab" data-signin-method="phone">📱 Phone</button>
+                    </div>
+                    <div class="auth-field" id="signinEmailField">
+                        <label>Email Address</label>
+                        <input type="email" id="signinEmail" placeholder="you@example.com">
+                    </div>
+                    <div class="auth-field hidden" id="signinPhoneField">
+                        <label>🇵🇰 Pakistan Phone Number</label>
+                        <div class="phone-wrap">
+                            <div class="phone-prefix"><span class="flag">🇵🇰</span>+92</div>
+                            <input type="tel" id="signinPhone" placeholder="3XX XXX XXXX" pattern="[0-9]{9,10}">
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label>Password</label>
+                        <input type="password" id="signinPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="auth-submit">Sign In</button>
+                    <div class="auth-switch">
+                        Don't have an account? <a href="#" id="goSignup">Sign Up</a>
+                    </div>
+                </form>
+                <form class="auth-form" id="signupForm">
+                    <h2>Create Account ✨</h2>
+                    <p class="sub">Join KitchenMate today — it's quick & free!</p>
+                    <div class="auth-field">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" placeholder="Your full name" required>
+                    </div>
+                    <div class="auth-field">
+                        <label>Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="auth-field">
+                        <label>🇵🇰 Pakistan Phone Number</label>
+                        <div class="phone-wrap">
+                            <div class="phone-prefix"><span class="flag">🇵🇰</span>+92</div>
+                            <input type="tel" id="signupPhone" placeholder="300 5035178" pattern="[0-9]{9,10}" required>
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" placeholder="Min. 6 characters" required minlength="6">
+                    </div>
+                    <button type="submit" class="auth-submit">Create Account</button>
+                    <div class="auth-switch">
+                        Already have an account? <a href="#" id="goSignin">Sign In</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="account-overlay" id="accountOverlay"></div>
+<div class="account-panel" id="accountPanel">
+    <div class="account-panel-header">
+        <h2>My Account</h2>
+        <button class="auth-close" id="accountCloseBtn" type="button">&times;</button>
+    </div>
+    <div class="account-tabs">
+        <button class="account-tab active" data-account-tab="profile" type="button">Profile</button>
+        <button class="account-tab" data-account-tab="orders" type="button">Orders</button>
+    </div>
+    <div class="account-panel-body">
+        <div class="account-tab-panel active" id="accountTabProfile">
+            <div id="accountProfile"></div>
+        </div>
+        <div class="account-tab-panel" id="accountTabOrders">
+            <div id="accountOrders"></div>
+        </div>
+    </div>
+</div>
+
+<script src="cart.js"></script>
+<script>
+(function(){
+    var cartItemsEl = document.getElementById('cartItems');
+    var subtotalEl = document.getElementById('subtotal');
+    var taxEl = document.getElementById('tax');
+    var totalEl = document.getElementById('total');
+    var placeOrderBtn = document.getElementById('placeOrderBtn');
+    var cartBadge = document.getElementById('cartBadge');
+    var floatingCartBtn = document.getElementById('floatingCartBtn');
+    var cartDrawer = document.getElementById('cartDrawer');
+    var cartOverlay = document.getElementById('cartOverlay');
+    var cartCloseBtn = document.getElementById('cartCloseBtn');
+    var addToast = document.getElementById('addToast');
+    var toastTimer;
+
+    function openCart(){
+        cartDrawer.classList.add('open');
+        cartOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeCart(){
+        cartDrawer.classList.remove('open');
+        cartOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    floatingCartBtn.addEventListener('click', openCart);
+    cartCloseBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && cartDrawer.classList.contains('open')) closeCart();
+    });
+
+    KitchenMateCart.init({
+        onUpdate: renderCart,
+        onAdd: function(name, btn, card){
+            flyToCart(card, name);
+            showToast('✓ ' + name + ' added!');
+            if(btn){
+                btn.classList.add('ordered');
+                btn.textContent = '✓ Added';
+                setTimeout(function(){
+                    btn.classList.remove('ordered');
+                    btn.textContent = 'Order';
+                }, 1200);
+            }
+        }
+    });
+
+    document.querySelectorAll('.order-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+            var card = btn.closest('.food-card');
+            var name = card.getAttribute('data-name');
+            var price = parseFloat(card.getAttribute('data-price'));
+            KitchenMateCart.addItem(name, price, btn, card);
+        });
+    });
+
+    function cartLandingFx(cartBtn){
+        cartBtn.classList.remove('landed');
+        void cartBtn.offsetWidth;
+        cartBtn.classList.add('landed');
+        setTimeout(function(){ cartBtn.classList.remove('landed'); }, 900);
+
+        var badge = cartBtn.querySelector('.cart-badge');
+        if(badge){
+            badge.classList.remove('mega-pop');
+            void badge.offsetWidth;
+            badge.classList.add('mega-pop');
+            setTimeout(function(){ badge.classList.remove('mega-pop'); }, 750);
+        }
+
+        var s1 = document.createElement('span'); s1.className = 'cart-shockwave';
+        var s2 = document.createElement('span'); s2.className = 'cart-shockwave s2';
+        var s3 = document.createElement('span'); s3.className = 'cart-shockwave s3';
+        cartBtn.appendChild(s1); cartBtn.appendChild(s2); cartBtn.appendChild(s3);
+        setTimeout(function(){ s1.remove(); s2.remove(); s3.remove(); }, 1050);
+
+        var sparkles = ['✨','⭐','💫','🎉','✨','⭐','💥','🌟'];
+        var count = sparkles.length;
+        for(var i = 0; i < count; i++){
+            var angle = (360 / count) * i + (Math.random()*30-15);
+            var rad = angle * Math.PI / 180;
+            var dist = 70 + Math.random()*50;
+            var sp = document.createElement('span');
+            sp.className = 'cart-sparkle';
+            sp.textContent = sparkles[i];
+            sp.style.setProperty('--dx', (Math.cos(rad) * dist) + 'px');
+            sp.style.setProperty('--dy', (Math.sin(rad) * dist) + 'px');
+            sp.style.animationDelay = (Math.random()*0.08) + 's';
+            cartBtn.appendChild(sp);
+            (function(el){ setTimeout(function(){ el.remove(); }, 1100); })(sp);
+        }
+    }
+
+    function flyToCart(card, name){
+        var img = card.querySelector('img');
+        var cartBtn = floatingCartBtn;
+        if(!img || !cartBtn) return;
+
+        var imgRect = img.getBoundingClientRect();
+        var cartRect = cartBtn.getBoundingClientRect();
+
+        var flyer = document.createElement('img');
+        flyer.className = 'fly-item fly-item-pop';
+        flyer.src = img.src;
+        flyer.alt = name;
+        flyer.style.left = (imgRect.left + imgRect.width / 2 - 30) + 'px';
+        flyer.style.top = (imgRect.top + imgRect.height / 2 - 30) + 'px';
+        document.body.appendChild(flyer);
+
+        var startX = imgRect.left + imgRect.width / 2;
+        var startY = imgRect.top + imgRect.height / 2;
+        var endX = cartRect.left + cartRect.width / 2;
+        var endY = cartRect.top + cartRect.height / 2;
+        var midX = (startX + endX) / 2;
+        var midY = Math.min(startY, endY) - 140;
+
+        var start = performance.now();
+        var duration = 750;
+
+        function animate(now){
+            var t = Math.min((now - start) / duration, 1);
+            var ease = 1 - Math.pow(1 - t, 3);
+            var u = 1 - ease;
+            var x = u * u * startX + 2 * u * ease * midX + ease * ease * endX;
+            var y = u * u * startY + 2 * u * ease * midY + ease * ease * endY;
+            var scale = 1 - ease * 0.55;
+
+            flyer.style.left = (x - 30) + 'px';
+            flyer.style.top = (y - 30) + 'px';
+            if(t > 0.35){
+                flyer.style.transform = 'scale(' + scale + ') rotate(' + (ease * 280) + 'deg)';
+            }
+            flyer.style.opacity = 1 - ease * 0.4;
+
+            if(t < 1){
+                requestAnimationFrame(animate);
+            } else {
+                flyer.remove();
+                cartLandingFx(cartBtn);
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+
+    function showToast(msg){
+        addToast.textContent = msg;
+        addToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ addToast.classList.remove('show'); }, 1800);
+    }
+
+    function renderCart(cart){
+        var count = cart.reduce(function(s, i){ return s + i.qty; }, 0);
+        cartBadge.textContent = count;
+        cartBadge.classList.toggle('visible', count > 0);
+
+        if(cart.length === 0){
+            cartItemsEl.innerHTML = '<div class="cart-empty">Your cart is empty. Add some delicious food! 😋</div>';
+            placeOrderBtn.disabled = true;
+        } else {
+            cartItemsEl.innerHTML = '';
+            cart.forEach(function(item){
+                var row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML =
+                    '<div class="cart-info">' +
+                        '<h4>' + item.name + '</h4>' +
+                        '<span>' + KitchenMateCart.fmtPKR(item.price) + ' each</span>' +
+                    '</div>' +
+                    '<div class="cart-qty">' +
+                        '<button data-act="dec" data-name="' + item.name + '">−</button>' +
+                        '<span>' + item.qty + '</span>' +
+                        '<button data-act="inc" data-name="' + item.name + '">+</button>' +
+                    '</div>' +
+                    '<button class="cart-remove" data-name="' + item.name + '">✕</button>';
+                cartItemsEl.appendChild(row);
+            });
+            cartItemsEl.querySelectorAll('[data-act="dec"]').forEach(function(b){
+                b.addEventListener('click', function(){ KitchenMateCart.changeQty(b.getAttribute('data-name'), -1); });
+            });
+            cartItemsEl.querySelectorAll('[data-act="inc"]').forEach(function(b){
+                b.addEventListener('click', function(){ KitchenMateCart.changeQty(b.getAttribute('data-name'), 1); });
+            });
+            cartItemsEl.querySelectorAll('.cart-remove').forEach(function(b){
+                b.addEventListener('click', function(){ KitchenMateCart.removeItem(b.getAttribute('data-name')); });
+            });
+            placeOrderBtn.disabled = false;
+        }
+
+        var totals = KitchenMateCart.calcTotals(cart);
+        subtotalEl.textContent = KitchenMateCart.fmtPKR(totals.subtotal);
+        var discountRow = document.getElementById('memberDiscountRow');
+        var discountEl = document.getElementById('memberDiscount');
+        if(discountRow && discountEl){
+            var loggedIn = window.KitchenMateAuth && KitchenMateAuth.isLoggedIn();
+            discountRow.classList.toggle('hidden', !loggedIn || totals.memberDiscount <= 0);
+            discountEl.textContent = '- ' + KitchenMateCart.fmtPKR(totals.memberDiscount);
+        }
+        taxEl.textContent = KitchenMateCart.fmtPKR(totals.tax);
+        totalEl.textContent = KitchenMateCart.fmtPKR(totals.total);
+        if(window.KitchenMateAuthUI) KitchenMateAuthUI.updateMemberBadge();
+    }
+
+    placeOrderBtn.addEventListener('click', function(){
+        var cart = KitchenMateCart.getCart();
+        if(cart.length === 0) return;
+        var totals = KitchenMateCart.calcTotals(cart);
+        var isMember = window.KitchenMateAuth && KitchenMateAuth.isLoggedIn();
+        if(isMember) KitchenMateAuth.saveOrder(cart, totals.total);
+        alert('✅ Order placed successfully!\n\nTotal: ' + KitchenMateCart.fmtPKR(totals.total) + (isMember ? '\n\n🎉 Member discount applied!' : '') + '\n\nWe will contact you shortly to confirm delivery. 🚀');
+        KitchenMateCart.clearCart();
+        closeCart();
+    });
+
+    renderCart(KitchenMateCart.getCart());
+})();
+</script>
+
+<script src="auth.js"></script>
+<script src="auth-ui.js"></script>
+
+<script>
+(function(){
+    var ctaSignupBtn = document.getElementById('ctaSignupBtn');
+    if(ctaSignupBtn){
+        ctaSignupBtn.addEventListener('click', function(e){
+            e.preventDefault();
+            var openBtn = document.getElementById('openAuthBtn');
+            if(openBtn && !openBtn.classList.contains('hidden')) openBtn.click();
+            setTimeout(function(){
+                var goSignup = document.getElementById('goSignup');
+                if(goSignup) goSignup.click();
+            }, 200);
+        });
+    }
+
+    var navbar = document.getElementById('mainNavbar');
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    var navBackdrop = document.getElementById('navBackdrop');
+
+    function closeNavMenu(){
+        navLinks.classList.remove('open');
+        navToggle.textContent = '☰';
+        if(navBackdrop) navBackdrop.classList.remove('open');
+    }
+
+    if(navToggle && navLinks){
+        navToggle.addEventListener('click', function(){
+            var willOpen = !navLinks.classList.contains('open');
+            navLinks.classList.toggle('open', willOpen);
+            navToggle.textContent = willOpen ? '✕' : '☰';
+            if(navBackdrop) navBackdrop.classList.toggle('open', willOpen);
+        });
+        navLinks.querySelectorAll('a').forEach(function(link){
+            link.addEventListener('click', closeNavMenu);
+        });
+        if(navBackdrop) navBackdrop.addEventListener('click', closeNavMenu);
+    }
+
+    function onScroll(){
+        if(window.scrollY > 40){
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+
+    var revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger');
+    if('IntersectionObserver' in window){
+        var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+                if(entry.isIntersecting){
+                    entry.target.classList.add('active');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold:0.12, rootMargin:'0px 0px -50px 0px' });
+        revealEls.forEach(function(el){ io.observe(el); });
+    } else {
+        revealEls.forEach(function(el){ el.classList.add('active'); });
+    }
+
+    var statNums = document.querySelectorAll('.stat-num');
+    var statsObserved = false;
+    function animateStats(){
+        statNums.forEach(function(el){
+            var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+            var duration = 2000;
+            var startTime = null;
+            function step(now){
+                if(!startTime) startTime = now;
+                var progress = Math.min((now - startTime) / duration, 1);
+                var eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.round(target * eased).toLocaleString('en-PK') + (el.getAttribute('data-suffix') || '');
+                if(progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        });
+    }
+    if('IntersectionObserver' in window && statNums.length){
+        var statsIO = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+                if(entry.isIntersecting && !statsObserved){
+                    statsObserved = true;
+                    animateStats();
+                    statsIO.disconnect();
+                }
+            });
+        }, { threshold:0.4 });
+        statsIO.observe(document.getElementById('stats'));
+    } else if(statNums.length){
+        animateStats();
+    }
+
+    var titleEl = document.getElementById('heroTitle');
+    if(titleEl){
+        var text = titleEl.textContent;
+        titleEl.textContent = '';
+        var idx = 0;
+        function typeNext(){
+            if(idx <= text.length){
+                titleEl.textContent = text.slice(0, idx);
+                idx++;
+                setTimeout(typeNext, 90);
+            }
+        }
+        setTimeout(typeNext, 400);
+    }
+
+    function addRipple(el, e){
+        if(!el) return;
+        var rect = el.getBoundingClientRect();
+        var ripple = document.createElement('span');
+        ripple.className = 'ripple-effect';
+        var size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+        el.appendChild(ripple);
+        setTimeout(function(){ ripple.remove(); }, 700);
+    }
+    document.addEventListener('click', function(e){
+        var rippleEl = e.target.closest('.ripple');
+        if(rippleEl) addRipple(rippleEl, e);
+    });
+
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var lightboxClose = document.getElementById('lightboxClose');
+    document.querySelectorAll('[data-lightbox]').forEach(function(item){
+        item.addEventListener('click', function(){
+            var src = item.getAttribute('data-lightbox');
+            if(!src && item.querySelector('img')) src = item.querySelector('img').src;
+            if(src && lightboxImg){
+                lightboxImg.src = src;
+                if(lightbox) lightbox.classList.add('active');
+            }
+        });
+    });
+    function closeLightbox(){
+        if(lightbox) lightbox.classList.remove('active');
+        if(lightboxImg) lightboxImg.src = '';
+    }
+    if(lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if(lightbox) lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){
+            if(lightbox && lightbox.classList.contains('active')) closeLightbox();
+        }
+    });
+
+    var contactForm = document.getElementById('contactForm');
+    if(contactForm){
+        contactForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            var btn = contactForm.querySelector('.submit-btn');
+            var orig = btn.textContent;
+            btn.textContent = '✅ Message Sent!';
+            btn.style.background = 'linear-gradient(135deg,#22c55e 0%,#16a34a 100%)';
+            alert('✅ Thank you for reaching out!\n\nWe have received your message and will get back to you within 24 hours.\n\nFor urgent inquiries, please call us at +92 300 5035178.');
+            contactForm.reset();
+            setTimeout(function(){
+                btn.textContent = orig;
+                btn.style.background = '';
+            }, 3000);
+        });
+    }
+
+    document.querySelectorAll('.faq-question').forEach(function(btn){
+        btn.addEventListener('click', function(){
+            var item = btn.closest('.faq-item');
+            var wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+            if(!wasOpen) item.classList.add('open');
+        });
+    });
+
+    var newsletterForm = document.getElementById('newsletterForm');
+    if(newsletterForm){
+        newsletterForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            alert('🎉 Thanks for subscribing!\n\nYou\'ll receive our latest deals and menu updates.');
+            newsletterForm.reset();
+        });
+    }
+})();
+</script>
+
+</body>
+</html>

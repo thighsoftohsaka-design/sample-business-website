@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Menu - KitchenMate Pakistan</title>
+<meta name="description" content="Browse KitchenMate's full menu — burgers, pizza, steaks, Pakistani cuisine, desserts and drinks, delivered fresh across Lahore.">
+<meta property="og:title" content="Full Menu - KitchenMate Pakistan">
+<meta property="og:description" content="Burgers, pizza, steaks, Pakistani cuisine, desserts and drinks — fresh food delivered across Lahore.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&h=630&fit=crop">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+<link rel="stylesheet" href="Design.css">
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg, #fff8f0 0%, #ffeedd 100%);
+    scroll-behavior:smooth;
+}
+.menu-page-header{
+    background:linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+    color:#fff;
+    padding:30px 5% 25px;
+    padding-top:110px;
+    text-align:center;
+    box-shadow:0 4px 20px rgba(255,126,95,.3);
+}
+.menu-page-header h1{
+    margin:0 0 10px;
+    font-size:46px;
+    text-shadow:2px 2px 8px rgba(0,0,0,.2);
+}
+.menu-page-header p{
+    margin:0;
+    font-size:18px;
+    opacity:.95;
+}
+.back-btn{
+    display:inline-block;
+    margin-top:18px;
+    padding:10px 25px;
+    background:rgba(255,255,255,.2);
+    backdrop-filter:blur(8px);
+    color:#fff;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    border:2px solid rgba(255,255,255,.4);
+    transition:.3s;
+}
+.back-btn:hover{
+    background:rgba(255,255,255,.3);
+    transform:scale(1.05);
+}
+.menu-wrapper{
+    max-width:1200px;
+    margin:0 auto;
+    padding:40px 5%;
+}
+.menu-categories{
+    display:flex;
+    flex-direction:column;
+    gap:45px;
+}
+.menu-cat-section h2{
+    color:#ff7e5f;
+    font-size:30px;
+    margin:0 0 22px;
+    padding-bottom:10px;
+    border-bottom:3px solid #ffeedd;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:22px;
+}
+.menu-food-card{
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.1);
+    transition:.35s;
+    display:flex;
+    flex-direction:column;
+}
+.menu-food-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 14px 30px rgba(255,126,95,.22);
+}
+.menu-food-img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    background:#f0f0f0;
+}
+.menu-food-body{
+    padding:18px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+.menu-food-body h3{
+    margin:0 0 6px;
+    color:#222;
+    font-size:19px;
+}
+.menu-food-body p{
+    margin:0 0 14px;
+    color:#777;
+    font-size:13px;
+    line-height:1.5;
+    flex:1;
+}
+.menu-food-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.menu-food-price{
+    background:linear-gradient(135deg, #065f46 0%, #10b981 100%);
+    color:#fff;
+    padding:6px 14px;
+    border-radius:20px;
+    font-weight:bold;
+    font-size:15px;
+    box-shadow:0 3px 10px rgba(16,185,129,.3);
+}
+.add-btn{
+    padding:8px 14px;
+    background:#22c55e;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+    font-size:13px;
+}
+.add-btn:hover{
+    background:#16a34a;
+    transform:scale(1.07);
+}
+.add-btn:active{
+    transform:scale(.95);
+}
+.add-btn.added{
+    background:#16a34a;
+    transform:scale(1.05);
+}
+.add-toast{
+    position:fixed;
+    top:100px;
+    left:50%;
+    transform:translateX(-50%) translateY(-20px);
+    background:linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color:#fff;
+    padding:12px 24px;
+    border-radius:30px;
+    font-weight:bold;
+    font-size:15px;
+    box-shadow:0 8px 25px rgba(34,197,94,.4);
+    z-index:1500;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s, transform .3s;
+}
+.add-toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+.fly-item{
+    position:fixed;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+    z-index:1600;
+    pointer-events:none;
+    box-shadow:0 6px 20px rgba(0,0,0,.25), 0 0 0 3px rgba(255,255,255,.9);
+    transition:none;
+    will-change:transform, left, top, opacity;
+}
+@media(max-width:600px){
+    .menu-page-header h1{
+        font-size:32px;
+    }
+    .menu-cat-section h2{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar" id="mainNavbar">
+    <div class="logo"><a href="business.html" style="color:inherit;text-decoration:none;">KitchenMate</a></div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <nav>
+            <a href="business.html" class="ripple">Home</a>
+            <a href="menu.html" class="ripple">Menu</a>
+            <a href="business.html#featured" class="ripple">Popular</a>
+            <a href="business.html#gallery" class="ripple">Gallery</a>
+            <a href="business.html#about" class="ripple">About</a>
+            <a href="business.html#contact" class="ripple">Contact</a>
+        </nav>
+        <div class="nav-auth" id="navAuth">
+            <a href="#" class="signin-btn ripple" id="openAuthBtn">Sign In</a>
+            <div class="user-menu hidden" id="userMenu">
+                <button class="user-menu-btn" id="userMenuBtn" type="button">
+                    <span class="user-avatar" id="userAvatar">K</span>
+                    <span class="user-name" id="userNameShort">Guest</span>
+                    <span class="member-badge-nav" id="memberBadge">10% OFF</span>
+                    <span class="user-chevron">▾</span>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-dropdown-header">
+                        <strong id="dropdownName">KitchenMate Member</strong>
+                        <small>Gold Member · Free delivery perks</small>
+                    </div>
+                    <a href="#" class="user-dropdown-item" data-open-account="profile">👤 My Profile</a>
+                    <a href="#" class="user-dropdown-item" data-open-account="orders">📋 Order History</a>
+                    <a href="menu.html" class="user-dropdown-item">🍽 Browse Menu</a>
+                    <button class="user-dropdown-item sign-out" id="signOutBtn" type="button">🚪 Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<div class="menu-page-header">
+    <h1>🍽 Our Full Menu</h1>
+    <p>Delicious dishes made with love — click "+ Add" and watch it fly to your cart! (PKR Prices)</p>
+    <a href="business.html" class="back-btn ripple">← Back to Home</a>
+</div>
+
+<div class="menu-wrapper">
+
+    <div class="menu-search-wrap">
+        <div class="menu-search-box">
+            <span class="menu-search-icon">🔍</span>
+            <input type="text" id="menuSearchInput" placeholder="Search the menu... e.g. biryani, pizza, fries" aria-label="Search menu">
+            <button class="menu-search-clear" id="menuSearchClear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+    </div>
+
+    <div class="menu-sticky-tabs" id="menuTabs">
+        <button class="menu-tab-btn ripple active" data-tab="vegetables">🥬 Vegetables</button>
+        <button class="menu-tab-btn ripple" data-tab="burgers">🍔 Burgers</button>
+        <button class="menu-tab-btn ripple" data-tab="pizzas">🍕 Pizzas</button>
+        <button class="menu-tab-btn ripple" data-tab="steaks">🥩 Steaks</button>
+        <button class="menu-tab-btn ripple" data-tab="mains">🍝 Main Course</button>
+        <button class="menu-tab-btn ripple" data-tab="sides">🍟 Sides</button>
+        <button class="menu-tab-btn ripple" data-tab="desserts">🍰 Desserts</button>
+        <button class="menu-tab-btn ripple" data-tab="drinks">🥤 Drinks</button>
+    </div>
+
+    <div class="menu-no-results" id="menuNoResults">😕 No dishes match your search. Try a different name.</div>
+
+    <div class="menu-categories" id="menuCategories">
+
+        <section class="menu-cat-section reveal" id="vegetables">
+            <h2>🥬 Fresh Vegetables</h2>
+            <span class="section-divider" style="margin:-10px 0 22px 0 !important; background:linear-gradient(90deg,#22c55e 0%,#16a34a 100%);"></span>
+            <div class="menu-grid stagger">
+                <div class="menu-food-card" data-name="Fresh Lettuce" data-price="149">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">FRESH</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400&h=300&fit=crop" alt="Fresh Lettuce">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Lettuce</h3>
+                        <p>Crisp green lettuce, perfect for salads, sandwiches & wraps.</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 149</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Fresh Garlic" data-price="299">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">ORGANIC</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1618375569909-3c8616cf7733?w=400&h=300&fit=crop" alt="Fresh Garlic">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Garlic</h3>
+                        <p>Premium quality fresh garlic — aromatic & full of flavor.</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 299</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Pakistan Fresh Onion" data-price="199">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">LOCAL</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1518977956812-9a29b4ad8398?w=400&h=300&fit=crop" alt="Fresh Onion">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Onion</h3>
+                        <p>Locally grown fresh onions — sweet, crisp & flavorful.</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 199</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Fresh Peppers / Chili" data-price="249">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">SPICY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400&h=300&fit=crop" alt="Fresh Peppers">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Peppers / Chili</h3>
+                        <p>Vibrant fresh peppers & green chili — add a kick to your meals.</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 249</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Fresh Carrots" data-price="179">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">FRESH</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1598170845058-32b9d6a94da0?w=400&h=300&fit=crop" alt="Fresh Carrots">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Carrots</h3>
+                        <p>Sweet, crunchy fresh carrots packed with vitamins & nutrition.</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 179</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-cat-section reveal" id="burgers">
+            <h2>🍔 Burgers</h2>
+            <span class="section-divider" style="margin:-10px 0 22px 0 !important; background:linear-gradient(90deg,#f59e0b 0%,#ef4444 100%);"></span>
+            <div class="menu-grid stagger">
+                <div class="menu-food-card" data-name="Classic Cheeseburger" data-price="599">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">BESTSELLER</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Cheeseburger">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Classic Cheeseburger</h3>
+                        <p>Juicy beef patty with cheddar, lettuce, tomato & special sauce</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 599</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Double Bacon Burger" data-price="849">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">HOT</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Bacon Burger">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Double Bacon Burger</h3>
+                        <p>Two beef patties, crispy bacon, melted cheese & pickles</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 849</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Mushroom Swiss Burger" data-price="799">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">GOURMET</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Mushroom Burger">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Mushroom Swiss Burger</h3>
+                        <p>Beef patty with sautéed mushrooms & creamy Swiss cheese</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 799</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Crispy Chicken Burger" data-price="649">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CRUNCHY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Chicken Burger">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Crispy Chicken Burger</h3>
+                        <p>Fried chicken fillet with mayo, fresh lettuce & tomato</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 649</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Veggie Burger" data-price="699">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">VEGAN</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Veggie Burger">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Veggie Burger</h3>
+                        <p>Plant-based patty with fresh veggies, avocado & special sauce</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 699</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-cat-section reveal" id="pizzas">
+            <h2>🍕 Pizzas</h2>
+            <span class="section-divider" style="margin:-10px 0 22px 0 !important; background:linear-gradient(90deg,#dc2626 0%,#f97316 100%);"></span>
+            <div class="menu-grid stagger">
+                <div class="menu-food-card" data-name="Margherita Pizza (Large)" data-price="899">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CHEF'S PICK</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Margherita">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Margherita (Large)</h3>
+                        <p>Fresh mozzarella, tomato sauce & fragrant basil leaves</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 899</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Pepperoni Pizza (Large)" data-price="1099">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">WOOD-FIRED</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Pepperoni">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Pepperoni (Large)</h3>
+                        <p>Loaded with spicy pepperoni & melted mozzarella cheese</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,099</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Hawaiian Pizza (Large)" data-price="1049">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">SWEET</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Hawaiian">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Hawaiian (Large)</h3>
+                        <p>Ham, sweet pineapple, cheese & rich tomato sauce</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,049</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="BBQ Chicken Pizza (Large)" data-price="1199">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">BESTSELLER</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="BBQ Chicken">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>BBQ Chicken (Large)</h3>
+                        <p>Grilled chicken, smoky BBQ sauce, red onion & cilantro</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,199</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Four Cheese Pizza (Large)" data-price="1149">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CHEESY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Four Cheese">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Four Cheese (Large)</h3>
+                        <p>Mozzarella, cheddar, parmesan & gorgonzola blend</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,149</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Veggie Supreme Pizza (Large)" data-price="1099">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">FRESH</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Veggie Supreme">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Veggie Supreme (Large)</h3>
+                        <p>Bell peppers, olives, mushrooms, onions & tomatoes</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,099</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-cat-section reveal" id="steaks">
+            <h2>🥩 Steaks & Grill</h2>
+            <span class="section-divider" style="margin:-10px 0 22px 0 !important; background:linear-gradient(90deg,#7c2d12 0%,#ea580c 100%);"></span>
+            <div class="menu-grid stagger">
+                <div class="menu-food-card" data-name="Ribeye Steak 8oz" data-price="1899">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">PREMIUM</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1543900348-f03d06be7653?w=400&h=300&fit=crop" alt="Ribeye">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Ribeye Steak (8oz)</h3>
+                        <p>Premium ribeye with garlic butter & fresh herbs</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,899</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Sirloin Steak 10oz" data-price="1699">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">TENDER</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1543900348-f03d06be7653?w=400&h=300&fit=crop" alt="Sirloin">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Sirloin Steak (10oz)</h3>
+                        <p>Juicy sirloin with black pepper sauce & grilled veggies</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,699</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="T-Bone Steak" data-price="2299">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">CHEF'S PICK</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1543900348-f03d06be7653?w=400&h=300&fit=crop" alt="T-Bone">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>T-Bone Steak</h3>
+                        <p>Classic T-bone, grilled to perfection with mash</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 2,299</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Grilled Chicken Breast" data-price="1299">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">HEALTHY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1772730065344-4cf131b39951?w=400&h=300&fit=crop" alt="Grilled Chicken">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Grilled Chicken Breast</h3>
+                        <p>Marinated chicken with lemon herb sauce & veggies</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,299</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="BBQ Ribs Full Rack" data-price="1999">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">SMOKY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1543900348-f03d06be7653?w=400&h=300&fit=crop" alt="BBQ Ribs">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>BBQ Ribs (Full Rack)</h3>
+                        <p>Slow-cooked ribs with smoky BBQ sauce & fries</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,999</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Grilled Salmon" data-price="1799">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">SEAFOOD</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1543900348-f03d06be7653?w=400&h=300&fit=crop" alt="Salmon">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Grilled Salmon</h3>
+                        <p>Atlantic salmon with dill sauce & fresh asparagus</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,799</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-cat-section reveal" id="mains">
+            <h2>🍝 Main Course</h2>
+            <span class="section-divider" style="margin:-10px 0 22px 0 !important; background:linear-gradient(90deg,#92400e 0%,#f59e0b 100%);"></span>
+            <div class="menu-grid stagger">
+                <div class="menu-food-card" data-name="Chicken Alfredo Pasta" data-price="1199">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CREAMY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1772730065344-4cf131b39951?w=400&h=300&fit=crop" alt="Alfredo">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Chicken Alfredo Pasta</h3>
+                        <p>Fettuccine in creamy alfredo sauce with grilled chicken</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,199</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Spaghetti Bolognese" data-price="1099">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">ITALIAN</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1772730065344-4cf131b39951?w=400&h=300&fit=crop" alt="Bolognese">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Spaghetti Bolognese</h3>
+                        <p>Spaghetti with rich meat sauce & fresh parmesan</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,099</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Chicken Biryani" data-price="999">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">DESI</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1563379091339-03246963d96a?w=400&h=300&fit=crop" alt="Chicken Biryani">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Chicken Biryani</h3>
+                        <p>Fragrant basmati rice with spiced chicken & raita</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 999</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Beef Biryani" data-price="1149">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">BESTSELLER</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1563379091339-03246963d96a?w=400&h=300&fit=crop" alt="Beef Biryani">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Beef Biryani</h3>
+                        <p>Aromatic rice with tender beef & rich masala</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,149</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Chicken Karahi" data-price="1099">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">DESI</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1772730065344-4cf131b39951?w=400&h=300&fit=crop" alt="Chicken Karahi">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Chicken Karahi</h3>
+                        <p>Traditional spicy chicken curry served with naan</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,099</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Fish & Chips" data-price="1199">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CRISPY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1534938665420-4193effeacc4?w=400&h=300&fit=crop" alt="Fish & Chips">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Fish & Chips</h3>
+                        <p>Crispy battered fish with golden fries & tartar sauce</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 1,199</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-cat-section reveal" id="sides">
+            <h2>🍟 Sides & Appetizers</h2>
+            <span class="section-divider" style="margin:-10px 0 22px 0 !important; background:linear-gradient(90deg,#ca8a04 0%,#fbbf24 100%);"></span>
+            <div class="menu-grid stagger">
+                <div class="menu-food-card" data-name="French Fries" data-price="349">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CRISPY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1534938665420-4193effeacc4?w=400&h=300&fit=crop" alt="Fries">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>French Fries</h3>
+                        <p>Crispy golden fries with a sprinkle of sea salt</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 349</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Loaded Fries" data-price="599">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">POPULAR</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1534938665420-4193effeacc4?w=400&h=300&fit=crop" alt="Loaded Fries">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Loaded Fries</h3>
+                        <p>Fries topped with cheese, bacon bits & sour cream</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 599</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Onion Rings" data-price="449">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CRUNCHY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1534938665420-4193effeacc4?w=400&h=300&fit=crop" alt="Onion Rings">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Onion Rings</h3>
+                        <p>Golden battered onion rings, fried to perfection</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 449</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Chicken Wings 8pc" data-price="799">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">BESTSELLER</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1534938665420-4193effeacc4?w=400&h=300&fit=crop" alt="Wings">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Chicken Wings (8pc)</h3>
+                        <p>Your choice of BBQ or buffalo spicy sauce</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 799</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Garlic Bread" data-price="399">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">FRESH</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1618375569909-3c8616cf7733?w=400&h=300&fit=crop" alt="Garlic Bread">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Garlic Bread</h3>
+                        <p>Toasted bread with garlic butter, herbs & cheese</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 399</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Caesar Salad" data-price="699">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">HEALTHY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400&h=300&fit=crop" alt="Caesar Salad">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Caesar Salad</h3>
+                        <p>Romaine, parmesan, croutons & caesar dressing</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 699</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-cat-section reveal" id="desserts">
+            <h2>🍰 Desserts</h2>
+            <span class="section-divider" style="margin:-10px 0 22px 0 !important; background:linear-gradient(90deg,#be185d 0%,#f472b6 100%);"></span>
+            <div class="menu-grid stagger">
+                <div class="menu-food-card" data-name="Chocolate Lava Cake" data-price="599">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">BESTSELLER</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1624353365286-3f8ed62ea774?w=400&h=300&fit=crop" alt="Lava Cake">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Chocolate Lava Cake</h3>
+                        <p>Warm chocolate cake with molten center & ice cream</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 599</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="New York Cheesecake" data-price="499">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CLASSIC</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1702925614886-50ad13c88d3f?w=400&h=300&fit=crop" alt="Cheesecake">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>New York Cheesecake</h3>
+                        <p>Creamy classic cheesecake with fresh berry topping</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 499</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Ice Cream Sundae" data-price="449">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">SWEET</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1702925614886-50ad13c88d3f?w=400&h=300&fit=crop" alt="Sundae">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Ice Cream Sundae</h3>
+                        <p>Three scoops with syrup, nuts, whipped cream & cherry</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 449</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Tiramisu" data-price="549">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CHEF'S PICK</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1702925614886-50ad13c88d3f?w=400&h=300&fit=crop" alt="Tiramisu">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Tiramisu</h3>
+                        <p>Italian coffee-soaked ladyfingers & mascarpone cream</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 549</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Brownie with Ice Cream" data-price="529">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge">FUDGY</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1702925614886-50ad13c88d3f?w=400&h=300&fit=crop" alt="Brownie">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Brownie with Ice Cream</h3>
+                        <p>Fudgy warm brownie topped with vanilla ice cream</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 529</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-cat-section reveal" id="drinks">
+            <h2>🥤 Drinks</h2>
+            <span class="section-divider" style="margin:-10px 0 22px 0 !important; background:linear-gradient(90deg,#0369a1 0%,#38bdf8 100%);"></span>
+            <div class="menu-grid stagger">
+                <div class="menu-food-card" data-name="Coca Cola 500ml" data-price="199">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CHILLED</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1672094732705-b39d78da5bf8?w=400&h=300&fit=crop" alt="Coke">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Coca Cola</h3>
+                        <p>Ice cold 500ml bottle of classic Coca Cola</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 199</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Sprite / Fanta 500ml" data-price="199">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CHILLED</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1672094732705-b39d78da5bf8?w=400&h=300&fit=crop" alt="Sprite Fanta">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Sprite / Fanta</h3>
+                        <p>Refreshing 500ml bottle — choose your flavor</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 199</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Fresh Orange Juice" data-price="349">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">FRESH</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1672094732705-b39d78da5bf8?w=400&h=300&fit=crop" alt="Orange Juice">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Fresh Orange Juice</h3>
+                        <p>100% freshly squeezed orange juice</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 349</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Mango Lassi" data-price="399">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">DESI</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1672094732705-b39d78da5bf8?w=400&h=300&fit=crop" alt="Mango Lassi">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Mango Lassi</h3>
+                        <p>Creamy yogurt-based mango smoothie, sweet & fresh</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 399</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Iced Coffee" data-price="399">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">CHILLED</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1672094732705-b39d78da5bf8?w=400&h=300&fit=crop" alt="Iced Coffee">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Iced Coffee</h3>
+                        <p>Cold brew coffee with fresh milk & sugar</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 399</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Fresh Lemonade" data-price="299">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">FRESH</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1672094732705-b39d78da5bf8?w=400&h=300&fit=crop" alt="Lemonade">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Fresh Lemonade</h3>
+                        <p>Fresh lemon juice with mint leaves & ice</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 299</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-food-card" data-name="Mineral Water 500ml" data-price="149">
+                    <div class="menu-food-img-wrap">
+                        <span class="menu-img-badge green">PURE</span>
+                        <img class="menu-food-img" src="https://images.unsplash.com/photo-1672094732705-b39d78da5bf8?w=400&h=300&fit=crop" alt="Water">
+                    </div>
+                    <div class="menu-food-body">
+                        <h3>Mineral Water</h3>
+                        <p>Pure 500ml bottle of cold mineral water</p>
+                        <div class="menu-food-footer">
+                            <span class="menu-food-price">Rs. 149</span>
+                            <button class="add-btn ripple">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</div>
+
+<div class="add-toast" id="addToast">✓ Added to cart!</div>
+
+<div class="cart-drawer-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+        <h2>🛒 Your Order</h2>
+        <button class="cart-drawer-close" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="cart-empty">Your cart is empty. Add some delicious food! 😋</div>
+    </div>
+    <div class="cart-total">
+        <div class="cart-total-row">
+            <span>Subtotal</span>
+            <span id="subtotal">Rs. 0</span>
+        </div>
+        <div class="cart-total-row member-discount hidden" id="memberDiscountRow">
+            <span>Member Discount (10%)</span>
+            <span id="memberDiscount">- Rs. 0</span>
+        </div>
+        <div class="cart-total-row">
+            <span>GST (17%)</span>
+            <span id="tax">Rs. 0</span>
+        </div>
+        <div class="cart-total-row final">
+            <span>Total</span>
+            <span id="total">Rs. 0</span>
+        </div>
+    </div>
+    <button class="place-order-btn animate-pulse" id="placeOrderBtn" disabled>Place Order 🚀</button>
+</aside>
+
+<div class="welcome-toast" id="welcomeToast"></div>
+
+<div class="auth-modal" id="authModal">
+    <div class="auth-modal-inner">
+        <div class="auth-modal-box">
+            <button class="auth-close" id="authCloseBtn">&times;</button>
+            <div class="auth-brand-side">
+                <div class="brand-top">
+                    <img src="kitchenmate-logo.jpg" alt="KitchenMate — Your Kitchen, Our Care" class="auth-logo">
+                </div>
+                <div class="brand-bottom">
+                    <strong>🍽 Why join KitchenMate?</strong>
+                    • Save your order history<br>
+                    • Fast reorder your favorites<br>
+                    • Exclusive 10% member discount
+                </div>
+            </div>
+            <div class="auth-body">
+                <form class="auth-form active" id="signinForm">
+                    <h2>Welcome Back</h2>
+                    <p class="sub">Sign in with email or phone — your choice</p>
+                    <input type="hidden" id="signinMethod" value="email">
+                    <div class="signin-method-tabs">
+                        <button type="button" class="signin-method-tab active" data-signin-method="email">✉ Email</button>
+                        <button type="button" class="signin-method-tab" data-signin-method="phone">📱 Phone</button>
+                    </div>
+                    <div class="auth-field" id="signinEmailField">
+                        <label>Email Address</label>
+                        <input type="email" id="signinEmail" placeholder="you@example.com">
+                    </div>
+                    <div class="auth-field hidden" id="signinPhoneField">
+                        <label>🇵🇰 Pakistan Phone Number</label>
+                        <div class="phone-wrap">
+                            <div class="phone-prefix"><span class="flag">🇵🇰</span>+92</div>
+                            <input type="tel" id="signinPhone" placeholder="3XX XXX XXXX" pattern="[0-9]{9,10}">
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label>Password</label>
+                        <input type="password" id="signinPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="auth-submit">Sign In</button>
+                    <div class="auth-switch">
+                        Don't have an account? <a href="#" id="goSignup">Sign Up</a>
+                    </div>
+                </form>
+                <form class="auth-form" id="signupForm">
+                    <h2>Create Account ✨</h2>
+                    <p class="sub">Join KitchenMate today — it's quick & free!</p>
+                    <div class="auth-field">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" placeholder="Your full name" required>
+                    </div>
+                    <div class="auth-field">
+                        <label>Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="auth-field">
+                        <label>🇵🇰 Pakistan Phone Number</label>
+                        <div class="phone-wrap">
+                            <div class="phone-prefix"><span class="flag">🇵🇰</span>+92</div>
+                            <input type="tel" id="signupPhone" placeholder="300 5035178" pattern="[0-9]{9,10}" required>
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" placeholder="Min. 6 characters" required minlength="6">
+                    </div>
+                    <button type="submit" class="auth-submit">Create Account</button>
+                    <div class="auth-switch">
+                        Already have an account? <a href="#" id="goSignin">Sign In</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="account-overlay" id="accountOverlay"></div>
+<div class="account-panel" id="accountPanel">
+    <div class="account-panel-header">
+        <h2>My Account</h2>
+        <button class="auth-close" id="accountCloseBtn" type="button">&times;</button>
+    </div>
+    <div class="account-tabs">
+        <button class="account-tab active" data-account-tab="profile" type="button">Profile</button>
+        <button class="account-tab" data-account-tab="orders" type="button">Orders</button>
+    </div>
+    <div class="account-panel-body">
+        <div class="account-tab-panel active" id="accountTabProfile">
+            <div id="accountProfile"></div>
+        </div>
+        <div class="account-tab-panel" id="accountTabOrders">
+            <div id="accountOrders"></div>
+        </div>
+    </div>
+</div>
+
+<div class="floating-contact">
+    <button class="floating-cart-btn ripple" id="floatingCartBtn" aria-label="Open cart">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <a href="https://wa.me/923005035178" target="_blank" rel="noopener" class="whatsapp ripple" aria-label="WhatsApp">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+    </a>
+</div>
+
+<script src="cart.js"></script>
+<script src="auth.js"></script>
+<script src="auth-ui.js"></script>
+<script>
+(function(){
+    var cartItemsEl = document.getElementById('cartItems');
+    var subtotalEl = document.getElementById('subtotal');
+    var taxEl = document.getElementById('tax');
+    var totalEl = document.getElementById('total');
+    var memberDiscountRow = document.getElementById('memberDiscountRow');
+    var memberDiscountEl = document.getElementById('memberDiscount');
+    var placeOrderBtn = document.getElementById('placeOrderBtn');
+    var cartBadge = document.getElementById('cartBadge');
+    var floatingCartBtn = document.getElementById('floatingCartBtn');
+    var cartDrawer = document.getElementById('cartDrawer');
+    var cartOverlay = document.getElementById('cartOverlay');
+    var cartCloseBtn = document.getElementById('cartCloseBtn');
+    var addToast = document.getElementById('addToast');
+    var toastTimer;
+    var navbar = document.querySelector('.navbar');
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    var navBackdrop = document.getElementById('navBackdrop');
+
+    function openCart(){
+        cartDrawer.classList.add('open');
+        cartOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeCart(){
+        cartDrawer.classList.remove('open');
+        cartOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    floatingCartBtn.addEventListener('click', openCart);
+    cartCloseBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && cartDrawer.classList.contains('open')) closeCart();
+    });
+
+    function closeNavMenu(){
+        navLinks.classList.remove('open');
+        navToggle.textContent = '☰';
+        if(navBackdrop) navBackdrop.classList.remove('open');
+    }
+
+    if(navToggle && navLinks){
+        navToggle.addEventListener('click', function(){
+            var willOpen = !navLinks.classList.contains('open');
+            navLinks.classList.toggle('open', willOpen);
+            navToggle.textContent = willOpen ? '✕' : '☰';
+            if(navBackdrop) navBackdrop.classList.toggle('open', willOpen);
+        });
+        navLinks.querySelectorAll('a').forEach(function(link){
+            link.addEventListener('click', closeNavMenu);
+        });
+        if(navBackdrop) navBackdrop.addEventListener('click', closeNavMenu);
+    }
+
+    KitchenMateCart.init({
+        onUpdate: renderCart,
+        onAdd: function(name, btn, card){
+            flyToCart(card, name);
+            showToast('✓ ' + name + ' added!');
+            if(btn){
+                btn.classList.add('added');
+                btn.textContent = '✓ Added';
+                setTimeout(function(){
+                    btn.classList.remove('added');
+                    btn.textContent = '+ Add';
+                }, 1200);
+            }
+        }
+    });
+
+    document.querySelectorAll('.add-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+            var card = btn.closest('.menu-food-card');
+            var name = card.getAttribute('data-name');
+            var price = parseFloat(card.getAttribute('data-price'));
+            KitchenMateCart.addItem(name, price, btn, card);
+        });
+    });
+
+    function cartLandingFx(cartBtn){
+        cartBtn.classList.remove('landed');
+        void cartBtn.offsetWidth;
+        cartBtn.classList.add('landed');
+        setTimeout(function(){ cartBtn.classList.remove('landed'); }, 900);
+
+        var badge = cartBtn.querySelector('.cart-badge');
+        if(badge){
+            badge.classList.remove('mega-pop');
+            void badge.offsetWidth;
+            badge.classList.add('mega-pop');
+            setTimeout(function(){ badge.classList.remove('mega-pop'); }, 750);
+        }
+
+        var s1 = document.createElement('span'); s1.className = 'cart-shockwave';
+        var s2 = document.createElement('span'); s2.className = 'cart-shockwave s2';
+        var s3 = document.createElement('span'); s3.className = 'cart-shockwave s3';
+        cartBtn.appendChild(s1); cartBtn.appendChild(s2); cartBtn.appendChild(s3);
+        setTimeout(function(){ s1.remove(); s2.remove(); s3.remove(); }, 1050);
+
+        var sparkles = ['✨','⭐','💫','🎉','✨','⭐','💥','🌟'];
+        var count = sparkles.length;
+        for(var i = 0; i < count; i++){
+            var angle = (360 / count) * i + (Math.random()*30-15);
+            var rad = angle * Math.PI / 180;
+            var dist = 70 + Math.random()*50;
+            var sp = document.createElement('span');
+            sp.className = 'cart-sparkle';
+            sp.textContent = sparkles[i];
+            sp.style.setProperty('--dx', (Math.cos(rad) * dist) + 'px');
+            sp.style.setProperty('--dy', (Math.sin(rad) * dist) + 'px');
+            sp.style.animationDelay = (Math.random()*0.08) + 's';
+            cartBtn.appendChild(sp);
+            (function(el){ setTimeout(function(){ el.remove(); }, 1100); })(sp);
+        }
+    }
+
+    function flyToCart(card, name){
+        var img = card.querySelector('.menu-food-img');
+        var cartBtn = floatingCartBtn;
+        if(!img || !cartBtn) return;
+
+        var imgRect = img.getBoundingClientRect();
+        var cartRect = cartBtn.getBoundingClientRect();
+
+        var flyer = document.createElement('img');
+        flyer.className = 'fly-item fly-item-pop';
+        flyer.src = img.src;
+        flyer.alt = name;
+        flyer.style.left = (imgRect.left + imgRect.width / 2 - 30) + 'px';
+        flyer.style.top = (imgRect.top + imgRect.height / 2 - 30) + 'px';
+        document.body.appendChild(flyer);
+
+        var startX = imgRect.left + imgRect.width / 2;
+        var startY = imgRect.top + imgRect.height / 2;
+        var endX = cartRect.left + cartRect.width / 2;
+        var endY = cartRect.top + cartRect.height / 2;
+        var midX = (startX + endX) / 2;
+        var midY = Math.min(startY, endY) - 140;
+
+        var start = performance.now();
+        var duration = 750;
+
+        function animate(now){
+            var t = Math.min((now - start) / duration, 1);
+            var ease = 1 - Math.pow(1 - t, 3);
+            var u = 1 - ease;
+            var x = u * u * startX + 2 * u * ease * midX + ease * ease * endX;
+            var y = u * u * startY + 2 * u * ease * midY + ease * ease * endY;
+            var scale = 1 - ease * 0.55;
+
+            flyer.style.left = (x - 30) + 'px';
+            flyer.style.top = (y - 30) + 'px';
+            if(t > 0.35){
+                flyer.style.transform = 'scale(' + scale + ') rotate(' + (ease * 280) + 'deg)';
+            }
+            flyer.style.opacity = 1 - ease * 0.4;
+
+            if(t < 1){
+                requestAnimationFrame(animate);
+            } else {
+                flyer.remove();
+                cartLandingFx(cartBtn);
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+
+    function showToast(msg){
+        addToast.textContent = msg;
+        addToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ addToast.classList.remove('show'); }, 1800);
+    }
+
+    function renderCart(cart){
+        var count = cart.reduce(function(s, i){ return s + i.qty; }, 0);
+        cartBadge.textContent = count;
+        cartBadge.classList.toggle('visible', count > 0);
+
+        if(cart.length === 0){
+            cartItemsEl.innerHTML = '<div class="cart-empty">Your cart is empty. Add some delicious food! 😋</div>';
+            placeOrderBtn.disabled = true;
+        } else {
+            cartItemsEl.innerHTML = '';
+            cart.forEach(function(item){
+                var row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML =
+                    '<div class="cart-info">' +
+                        '<h4>' + item.name + '</h4>' +
+                        '<span>' + KitchenMateCart.fmtPKR(item.price) + ' each</span>' +
+                    '</div>' +
+                    '<div class="cart-qty">' +
+                        '<button data-act="dec" data-name="' + item.name + '">−</button>' +
+                        '<span>' + item.qty + '</span>' +
+                        '<button data-act="inc" data-name="' + item.name + '">+</button>' +
+                    '</div>' +
+                    '<button class="cart-remove" data-name="' + item.name + '">✕</button>';
+                cartItemsEl.appendChild(row);
+            });
+            cartItemsEl.querySelectorAll('[data-act="dec"]').forEach(function(b){
+                b.addEventListener('click', function(){ KitchenMateCart.changeQty(b.getAttribute('data-name'), -1); });
+            });
+            cartItemsEl.querySelectorAll('[data-act="inc"]').forEach(function(b){
+                b.addEventListener('click', function(){ KitchenMateCart.changeQty(b.getAttribute('data-name'), 1); });
+            });
+            cartItemsEl.querySelectorAll('.cart-remove').forEach(function(b){
+                b.addEventListener('click', function(){ KitchenMateCart.removeItem(b.getAttribute('data-name')); });
+            });
+            placeOrderBtn.disabled = false;
+        }
+
+        var totals = KitchenMateCart.calcTotals(cart);
+        subtotalEl.textContent = KitchenMateCart.fmtPKR(totals.subtotal);
+        taxEl.textContent = KitchenMateCart.fmtPKR(totals.tax);
+        totalEl.textContent = KitchenMateCart.fmtPKR(totals.total);
+
+        var isMember = KitchenMateAuth && typeof KitchenMateAuth.isLoggedIn === 'function' && KitchenMateAuth.isLoggedIn();
+        if(isMember && totals.memberDiscount > 0){
+            memberDiscountRow.classList.remove('hidden');
+            memberDiscountEl.textContent = '- ' + KitchenMateCart.fmtPKR(totals.memberDiscount);
+        } else {
+            memberDiscountRow.classList.add('hidden');
+        }
+    }
+
+    placeOrderBtn.addEventListener('click', function(){
+        var cart = KitchenMateCart.getCart();
+        if(cart.length === 0) return;
+        var totals = KitchenMateCart.calcTotals(cart);
+        var saved = false;
+        if(KitchenMateAuth && typeof KitchenMateAuth.saveOrder === 'function'){
+            try { KitchenMateAuth.saveOrder(cart, totals.total); saved = true; } catch(e) {}
+        }
+        var memberMsg = (KitchenMateAuth && typeof KitchenMateAuth.isLoggedIn === 'function' && KitchenMateAuth.isLoggedIn())
+            ? '\n🎉 Member discount applied!\n'
+            : '';
+        alert('✅ Order placed successfully!\n\n' +
+            (saved ? 'Order saved to your account.\n' : '') +
+            memberMsg +
+            'Total: ' + KitchenMateCart.fmtPKR(totals.total) +
+            '\n\nWe will contact you shortly to confirm delivery. 🚀');
+        KitchenMateCart.clearCart();
+        closeCart();
+    });
+
+    window.addEventListener('scroll', function(){
+        if(window.scrollY > 40){
+            navbar && navbar.classList.add('scrolled');
+        } else {
+            navbar && navbar.classList.remove('scrolled');
+        }
+        updateActiveTab();
+    });
+
+    var revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger');
+    if('IntersectionObserver' in window && revealEls.length){
+        var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+                if(e.isIntersecting){
+                    e.target.classList.add('active');
+                    io.unobserve(e.target);
+                }
+            });
+        }, {threshold:0.12});
+        revealEls.forEach(function(el){ io.observe(el); });
+    } else {
+        revealEls.forEach(function(el){ el.classList.add('active'); });
+    }
+
+    document.addEventListener('click', function(e){
+        var target = e.target.closest('.ripple');
+        if(!target) return;
+        var rect = target.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height);
+        var x = e.clientX - rect.left - size / 2;
+        var y = e.clientY - rect.top - size / 2;
+        var ripple = document.createElement('span');
+        ripple.className = 'ripple-effect';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        target.appendChild(ripple);
+        setTimeout(function(){ ripple.remove(); }, 700);
+    });
+
+    var tabBtns = document.querySelectorAll('.menu-tab-btn');
+    var sectionIds = ['vegetables','burgers','pizzas','steaks','mains','sides','desserts','drinks'];
+
+    tabBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+            var tab = btn.getAttribute('data-tab');
+            var el = document.getElementById(tab);
+            if(el){
+                var y = el.getBoundingClientRect().top + window.scrollY - 120;
+                window.scrollTo({top: y, behavior:'smooth'});
+            }
+        });
+    });
+
+    function updateActiveTab(){
+        var activeId = null;
+        var scrollCenter = window.scrollY + 180;
+        for(var i = sectionIds.length - 1; i >= 0; i--){
+            var sec = document.getElementById(sectionIds[i]);
+            if(sec && sec.offsetTop <= scrollCenter){ activeId = sectionIds[i]; break; }
+        }
+        tabBtns.forEach(function(btn){
+            btn.classList.toggle('active', btn.getAttribute('data-tab') === activeId);
+        });
+    }
+
+    var menuSearchInput = document.getElementById('menuSearchInput');
+    var menuSearchClear = document.getElementById('menuSearchClear');
+    var menuNoResults = document.getElementById('menuNoResults');
+    var allFoodCards = document.querySelectorAll('.menu-food-card');
+    var allCatSections = document.querySelectorAll('.menu-cat-section');
+
+    function runMenuSearch(){
+        var q = menuSearchInput.value.trim().toLowerCase();
+        menuSearchClear.classList.toggle('visible', q.length > 0);
+
+        if(!q){
+            allFoodCards.forEach(function(card){ card.style.display = ''; });
+            allCatSections.forEach(function(sec){ sec.style.display = ''; });
+            tabBtns.forEach(function(btn){ btn.classList.remove('tab-empty'); });
+            menuNoResults.classList.remove('visible');
+            return;
+        }
+
+        var anyVisible = false;
+        allCatSections.forEach(function(sec){
+            var cards = sec.querySelectorAll('.menu-food-card');
+            var sectionHasMatch = false;
+            cards.forEach(function(card){
+                var name = (card.getAttribute('data-name') || '').toLowerCase();
+                var desc = (card.querySelector('p') ? card.querySelector('p').textContent : '').toLowerCase();
+                var match = name.indexOf(q) !== -1 || desc.indexOf(q) !== -1;
+                card.style.display = match ? '' : 'none';
+                if(match) sectionHasMatch = true;
+            });
+            sec.style.display = sectionHasMatch ? '' : 'none';
+            if(sectionHasMatch) anyVisible = true;
+            var tabBtn = document.querySelector('.menu-tab-btn[data-tab="' + sec.id + '"]');
+            if(tabBtn) tabBtn.classList.toggle('tab-empty', !sectionHasMatch);
+        });
+
+        menuNoResults.classList.toggle('visible', !anyVisible);
+    }
+
+    if(menuSearchInput){
+        menuSearchInput.addEventListener('input', runMenuSearch);
+        menuSearchClear.addEventListener('click', function(){
+            menuSearchInput.value = '';
+            runMenuSearch();
+            menuSearchInput.focus();
+        });
+    }
+
+    renderCart(KitchenMateCart.getCart());
+})();
+</script>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h2>🍽 KitchenMate</h2>
+            <p>Your Kitchen, Our Care. Taste the best food in Pakistan made with love and fresh ingredients.</p>
+        </div>
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <div class="footer-quick-links">
+                <a href="business.html">Home</a>
+                <a href="menu.html">Full Menu</a>
+                <a href="business.html#featured">Popular Dishes</a>
+                <a href="business.html#about">About</a>
+                <a href="business.html#contact">Contact</a>
+            </div>
+        </div>
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📍 Lahore, Pakistan</p>
+            <p>📞 +92 300 5035178</p>
+            <p>✉ m.asifawan93@gmail.com</p>
+            <p>🕐 Mon-Sun · 7AM - 11PM</p>
+        </div>
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+            <a href="#">Facebook</a><br>
+            <a href="#">Instagram</a><br>
+            <a href="https://wa.me/923005035178">WhatsApp</a><br>
+            <a href="#">TikTok</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-legal-links">
+            <a href="privacy-policy.html">Privacy Policy</a><span>|</span><a href="terms.html">Terms of Service</a>
+        </div>
+        © 2026 KitchenMate Pakistan. All rights reserved. Made with ❤️ in Pakistan.
+    </div>
+</footer>
+
+</body>
+</html>
